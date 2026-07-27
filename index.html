@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amoris Laetitia - La Alegría del Amor | Resumen Interactivo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#15803D',   /* Verde Corporativo Elegante (Green 700) */
+                            secondary: '#991B1B', /* Rojo Carmesí/Institucional (Red 800) */
+                            accent: '#CA8A04',    /* Amarillo Dorado Corporativo (Yellow 600) */
+                            yellow: '#EAB308',    /* Amarillo vivo para destellos */
+                            light: '#F0FDF4',     /* Fondo verde menta muy claro y fresco */
+                            surface: '#FFFFFF',   /* Blanco puro para tarjetas */
+                            text: '#334155',      /* Gris pizarra para textos de lectura */
+                            muted: '#64748B'      /* Gris suave para detalles */
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Cinzel', 'serif'],
+                        body: ['Lora', 'serif'],
+                        ui: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #15803D; /* Verde primario */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #991B1B; /* Rojo secundario */
+        }
+
+        /* Glassmorphism utility - Light Version */
+        .glass-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chapter-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+        .chapter-card:hover {
+            background-color: #F8FAFC;
+            transform: translateX(5px);
+        }
+        .chapter-card.active {
+            background-color: #F8FAFC;
+            border-left-color: #991B1B; /* Rojo institucional */
+            box-shadow: 0 4px 6px -1px rgba(153, 27, 27, 0.1);
+        }
+        
+        /* Floating animation for illustrations */
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-bounce-slow {
+            animation: gentle-bounce 4s ease-in-out infinite;
+        }
+
+        /* Image hover effect */
+        .img-hover-zoom {
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .img-hover-zoom img {
+            transition: transform 0.7s ease;
+        }
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Corporate Accent Line - Verde, Rojo y Amarillo */
+        .brand-line {
+            height: 8px;
+            width: 100%;
+            background: linear-gradient(90deg, #991B1B 0%, #15803D 50%, #CA8A04 100%);
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            height: 100%;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .quote-box {
+            background: linear-gradient(135deg, #ffffff 0%, #F0FDFA 100%);
+            border: 1px solid #CCFBF1;
+            transition: all 0.3s ease;
+        }
+        
+        .pop-animation {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-brand-primary selection:text-white">
+
+    <header class="relative min-h-screen flex items-center justify-center text-center px-4 bg-cover bg-center bg-no-repeat bg-fixed" id="inicio" style="background-image: url('https://image.pollinations.ai/prompt/Vatican%20St%20Peters%20Square%20elegant%20warm%20digital%20painting?width=1920&height=1080&nologo=true');">
+        <!-- Overlay luminoso -->
+        <div class="absolute inset-0 bg-white/70 backdrop-blur-[2px] z-0"></div>
+        
+        <!-- Overlay content -->
+        <div class="relative z-10 glass-light p-10 md:p-16 rounded-3xl max-w-4xl mx-auto fade-up border-t-4 border-t-brand-primary">
+            
+            <h2 class="font-ui tracking-widest uppercase text-xs md:text-sm text-brand-primary mb-4 font-bold border-b border-brand-primary/20 pb-3 inline-block">
+                Exhortación Apostólica Postsinodal
+            </h2>
+            
+            <h1 class="font-heading text-5xl md:text-7xl font-bold mb-6 leading-tight text-brand-secondary">
+                Amoris Laetitia
+            </h1>
+            
+            <p class="font-body text-xl md:text-2xl italic mb-10 text-brand-text">
+                <i class="fa-solid fa-quote-left text-brand-accent/50 mr-2 text-lg"></i>
+                La alegría del amor que se vive en las familias es también el júbilo de la Iglesia. 
+                <i class="fa-solid fa-quote-right text-brand-accent/50 ml-2 text-lg"></i>
+            </p>
+            
+            <p class="font-ui text-md mb-10 font-medium max-w-2xl mx-auto flex flex-col md:flex-row items-center justify-center gap-3 text-brand-text/80">
+                <i class="fa-solid fa-leaf text-2xl text-brand-primary"></i>
+                <span>Una guía del Papa Francisco sobre el amor, la esperanza y los retos de la familia moderna.</span>
+            </p>
+            
+            <div class="mb-10 text-sm font-ui text-brand-muted uppercase tracking-widest bg-gray-50/50 p-6 rounded-2xl border border-gray-100 max-w-lg mx-auto shadow-sm">
+                <p class="mb-2"><i class="fa-solid fa-user-pen mr-2 text-brand-primary"></i> Trabajo presentado por:</p>
+                <p class="text-brand-secondary font-bold text-xl md:text-2xl tracking-widest my-2">Jahter Mauricio Tapias Mazo</p>
+                
+                <p class="text-brand-primary font-bold text-sm mt-4 mb-1">Seminario Diocesano Santo Tomás de Aquino</p>
+                <p class="text-brand-text text-xs mb-4">Diócesis de Santa Rosa de Osos</p>
+                
+                <span class="text-white font-semibold bg-gradient-to-r from-brand-primary to-brand-secondary inline-block px-4 py-2 rounded-full text-xs shadow-md">
+                    <i class="fa-solid fa-graduation-cap mr-2"></i> Grado 3° de Configuradora
+                </span>
+            </div>
+
+            <a href="#introduccion" class="inline-flex items-center gap-3 bg-gradient-to-r from-brand-primary to-brand-accent hover:from-brand-accent hover:to-brand-primary text-white font-ui font-semibold py-4 px-8 rounded-full transition-all duration-500 shadow-lg shadow-brand-accent/30 transform hover:-translate-y-1">
+                Explorar el documento <i class="fa-solid fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </header>
+
+    <div class="brand-line relative z-20"></div>
+
+    <section id="introduccion" class="py-24 px-6 md:px-12 bg-white relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-16">
+                <div class="fade-up">
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-brand-secondary mb-6 flex items-center gap-4">
+                        <span class="w-12 h-12 rounded-xl bg-brand-light flex items-center justify-center text-brand-primary">
+                            <i class="fa-solid fa-circle-info text-2xl"></i>
+                        </span>
+                        ¿Qué es Amoris Laetitia?
+                    </h2>
+                    <div class="space-y-4 text-lg text-brand-text leading-relaxed font-body">
+                        <p>
+                            Publicada en 2016 por el <strong>Papa Francisco</strong>, "La Alegría del Amor" es un documento espectacular lleno de vida, realidad y esperanza corporativa para la iglesia doméstica.
+                        </p>
+                        <p>
+                            No es un manual estricto de reglas. Es un acercamiento compasivo que nos invita a entender que nadie es perfecto, ofreciendo un mensaje de <strong>misericordia, acompañamiento y crecimiento</strong> continuo.
+                        </p>
+                        <p>
+                            El Papa nos recuerda que la familia es el pilar de la sociedad; es la primera escuela donde aprendemos el arte de convivir, perdonar y amar.
+                        </p>
+                    </div>
+                    <div class="mt-10 grid grid-cols-3 gap-6 text-center">
+                        <div class="bg-brand-light/50 p-5 rounded-2xl border border-brand-primary/10">
+                            <i class="fa-solid fa-book-bookmark text-3xl text-brand-primary mb-3"></i>
+                            <h4 class="font-heading font-bold text-brand-secondary text-2xl">9</h4>
+                            <p class="text-xs font-ui text-brand-muted uppercase font-semibold">Capítulos</p>
+                        </div>
+                        <div class="bg-brand-light/50 p-5 rounded-2xl border border-brand-primary/10">
+                            <i class="fa-solid fa-list-ol text-3xl text-brand-primary mb-3"></i>
+                            <h4 class="font-heading font-bold text-brand-secondary text-2xl">325</h4>
+                            <p class="text-xs font-ui text-brand-muted uppercase font-semibold">Párrafos</p>
+                        </div>
+                        <div class="bg-brand-light/50 p-5 rounded-2xl border border-brand-primary/10">
+                            <i class="fa-solid fa-calendar-check text-3xl text-brand-primary mb-3"></i>
+                            <h4 class="font-heading font-bold text-brand-secondary text-2xl">2016</h4>
+                            <p class="text-xs font-ui text-brand-muted uppercase font-semibold">Publicación</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-up relative">
+                    <div class="absolute -inset-4 bg-brand-light rounded-3xl transform rotate-3 -z-10"></div>
+                    <div class="carousel-container border-4 border-white bg-white z-10" id="intro-carousel">
+                        <div class="carousel-track" id="intro-track">
+                            <img src="https://image.pollinations.ai/prompt/Pope%20Francis%20blessing%20a%20family%20warm%20elegant%20digital%20illustration?width=800&height=500&nologo=true" alt="Ilustración IA Papa y Familia" class="carousel-slide" loading="eager">
+                            <img src="https://image.pollinations.ai/prompt/Happy%20catholic%20family%20together%20elegant%20digital%20art?width=800&height=500&nologo=true" alt="Ilustración IA Familia Católica" class="carousel-slide" loading="lazy">
+                            <img src="https://image.pollinations.ai/prompt/Holy%20Family%20Mary%20Joseph%20Jesus%20beautiful%20illustration?width=800&height=500&nologo=true" alt="Ilustración IA Sagrada Familia" class="carousel-slide" loading="lazy">
+                            <img src="https://image.pollinations.ai/prompt/Catholic%20parents%20playing%20with%20children%20warm%20illustration?width=800&height=500&nologo=true" alt="Ilustración IA Padres e Hijos" class="carousel-slide" loading="lazy">
+                        </div>
+                        <!-- Carousel Controls -->
+                        <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/90 text-brand-primary w-10 h-10 rounded-full hover:bg-brand-primary hover:text-white transition shadow-md flex items-center justify-center" onclick="moveCarousel(-1, 'intro-track')">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/90 text-brand-primary w-10 h-10 rounded-full hover:bg-brand-primary hover:text-white transition shadow-md flex items-center justify-center" onclick="moveCarousel(1, 'intro-track')">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 md:px-12 bg-gray-50 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-brand-primary text-sm font-bold uppercase tracking-widest mb-2 block">
+                    Fundamentos de la Exhortación
+                </span>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-brand-secondary mb-4">
+                    Los 3 Pilares Centrales
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-brand-yellow to-brand-accent mx-auto rounded-full mb-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-8 fade-up hover:shadow-xl transition duration-300 border border-gray-100 group">
+                    <div class="w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-brand-secondary">Amor Cotidiano</h3>
+                    <p class="font-body text-brand-text leading-relaxed">
+                        El amor verdadero supera el idealismo romántico. Es un trabajo artesanal, hecho de paciencia, perdón, diálogo y pequeños detalles diarios que construyen la relación.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-8 fade-up hover:shadow-xl transition duration-300 border border-gray-100 group delay-100">
+                    <div class="w-16 h-16 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-hands-holding-circle text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-brand-secondary">Lógica de Misericordia</h3>
+                    <p class="font-body text-brand-text leading-relaxed">
+                        Dejar atrás el juicio severo. La Iglesia actúa como madre, abrazando a las familias heridas y buscando integrar a todos mediante el acompañamiento compasivo.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-8 fade-up hover:shadow-xl transition duration-300 border border-gray-100 group delay-200">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-seedling text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-brand-secondary">Educar en Libertad</h3>
+                    <p class="font-body text-brand-text leading-relaxed">
+                        Criar no es controlar cada movimiento, sino formar éticamente para generar hijos libres, responsables y capaces de tomar decisiones con confianza.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 md:px-12 bg-white relative" id="sintesis-grafica">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-brand-primary text-sm font-bold uppercase tracking-widest mb-2 block">
+                    Síntesis Gráfica
+                </span>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-brand-secondary mb-4">
+                    El Camino del Amor
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-brand-yellow to-brand-primary mx-auto rounded-full mb-6"></div>
+                <p class="font-ui text-brand-text text-lg max-w-2xl mx-auto">
+                    Un resumen visual de la Exhortación. Selecciona cada paso para descubrir su esencia.
+                </p>
+            </div>
+
+            <div class="bg-brand-light/30 rounded-3xl p-6 md:p-10 border border-brand-primary/10 shadow-lg fade-up">
+                <div class="flex flex-col lg:flex-row gap-12 items-center">
+                    
+                    <!-- Timeline Steps -->
+                    <div class="w-full lg:w-2/5 flex flex-col gap-4 relative">
+                        <!-- Línea conectora -->
+                        <div class="absolute left-[2.25rem] top-10 bottom-10 w-1 bg-brand-primary/20 z-0 hidden lg:block"></div>
+                        
+                        <button onclick="updateInfographic(1, this)" class="info-btn active relative z-10 flex items-center gap-6 p-4 rounded-2xl transition-all duration-300 bg-white shadow-md border-l-4 border-brand-secondary transform hover:translate-x-2">
+                            <div class="w-14 h-14 rounded-full bg-brand-secondary text-white flex items-center justify-center text-2xl flex-shrink-0 shadow-lg">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="font-heading font-bold text-xl text-brand-secondary">1. La Mirada</h3>
+                                <p class="font-ui text-sm text-brand-muted font-medium">Ver la realidad familiar</p>
+                            </div>
+                        </button>
+
+                        <button onclick="updateInfographic(2, this)" class="info-btn relative z-10 flex items-center gap-6 p-4 rounded-2xl transition-all duration-300 bg-gray-50 opacity-70 hover:opacity-100 hover:bg-white border-l-4 border-transparent transform hover:translate-x-2">
+                            <div class="w-14 h-14 rounded-full bg-brand-yellow text-white flex items-center justify-center text-2xl flex-shrink-0 shadow-lg">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="font-heading font-bold text-xl text-brand-text">2. La Promesa</h3>
+                                <p class="font-ui text-sm text-brand-muted font-medium">Iluminar con la vocación</p>
+                            </div>
+                        </button>
+
+                        <button onclick="updateInfographic(3, this)" class="info-btn relative z-10 flex items-center gap-6 p-4 rounded-2xl transition-all duration-300 bg-gray-50 opacity-70 hover:opacity-100 hover:bg-white border-l-4 border-transparent transform hover:translate-x-2">
+                            <div class="w-14 h-14 rounded-full bg-brand-primary text-white flex items-center justify-center text-2xl flex-shrink-0 shadow-lg">
+                                <i class="fa-solid fa-route"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="font-heading font-bold text-xl text-brand-text">3. El Camino</h3>
+                                <p class="font-ui text-sm text-brand-muted font-medium">El amor cotidiano</p>
+                            </div>
+                        </button>
+
+                        <button onclick="updateInfographic(4, this)" class="info-btn relative z-10 flex items-center gap-6 p-4 rounded-2xl transition-all duration-300 bg-gray-50 opacity-70 hover:opacity-100 hover:bg-white border-l-4 border-transparent transform hover:translate-x-2">
+                            <div class="w-14 h-14 rounded-full bg-brand-secondary text-white flex items-center justify-center text-2xl flex-shrink-0 shadow-lg">
+                                <i class="fa-solid fa-hands-holding-child"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="font-heading font-bold text-xl text-brand-text">4. El Abrazo</h3>
+                                <p class="font-ui text-sm text-brand-muted font-medium">Acompañar e integrar</p>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Display Panel -->
+                    <div class="w-full lg:w-3/5">
+                        <div id="info-display" class="bg-white p-8 md:p-12 rounded-3xl shadow-xl border-t-8 border-brand-secondary transition-all duration-500 transform">
+                            <div class="text-brand-secondary text-5xl mb-6">
+                                <i id="info-icon" class="fa-solid fa-eye animate-bounce-slow"></i>
+                            </div>
+                            <h3 id="info-title" class="font-heading text-3xl font-bold text-brand-secondary mb-4">Ver la Realidad</h3>
+                            <p id="info-text" class="font-body text-lg text-brand-text leading-relaxed mb-6">
+                                El Papa Francisco nos invita a mirar a las familias de hoy con los pies en la tierra. Antes de hablar de ideales, la Iglesia debe comprender los desafíos reales: el tiempo, la economía y el ritmo de vida.
+                            </p>
+                            <div class="bg-brand-light p-4 rounded-xl border-l-4 border-brand-primary">
+                                <p id="info-quote" class="font-ui text-brand-primary font-bold italic">
+                                    "Aterrizar en la realidad es el primer paso para acompañar a las familias."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="brand-line relative z-20"></div>
+
+    <section class="py-24 px-6 md:px-12 bg-brand-light relative" id="capitulos">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-brand-secondary mb-4">
+                    Exploración Temática
+                </h2>
+                <p class="font-ui text-brand-text text-lg max-w-2xl mx-auto">
+                    Navega por los ejes centrales de la Exhortación. Cada tema cuenta con una ilustración representativa.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Navigation -->
+                <div class="lg:col-span-4 fade-up flex flex-col gap-3 max-h-[700px] overflow-y-auto pr-2 custom-scrollbar" id="chapter-nav">
+                    <!-- Los botones de capítulos se inyectan aquí -->
+                </div>
+                
+                <!-- Content Area -->
+                <div class="lg:col-span-8 fade-up min-h-[500px] bg-white rounded-3xl shadow-xl p-8 lg:p-12 border border-gray-100 flex items-start transition-opacity duration-300" id="chapter-content">
+                    <div class="text-center text-brand-muted w-full mt-20">
+                        <i class="fa-solid fa-spinner fa-spin text-4xl mb-4 opacity-50 text-brand-primary"></i>
+                        <p class="font-ui text-lg">Preparando contenido...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 md:px-12 bg-gray-50 relative border-t border-gray-200" id="asistente">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12 fade-up">
+                <img src="https://image.pollinations.ai/prompt/Pope%20Francis%20smiling%20gentle%20portrait%20illustration?width=400&height=400&nologo=true" alt="Ilustración IA Papa Francisco" class="w-24 h-24 md:w-32 md:h-32 rounded-full mx-auto mb-6 border-4 border-brand-accent shadow-xl object-cover">
+                
+                <span class="text-brand-primary text-sm font-bold uppercase tracking-widest mb-2 block">
+                    <i class="fa-solid fa-robot mr-2"></i> Inteligencia Pastoral Integrada
+                </span>
+                <h2 class="font-heading text-4xl font-bold text-brand-secondary mb-4">
+                    Asistente Amoris Laetitia
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-brand-primary to-brand-accent mx-auto rounded-full mb-6"></div>
+                <p class="font-ui text-brand-text text-lg">
+                    Escribe un tema, inquietud o palabra clave (ej. paciencia, perdón, familia, hijos) y el asistente buscará una orientación basada en la exhortación.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-gray-100 fade-up">
+                <div class="flex flex-col md:flex-row gap-4 mb-8">
+                    <div class="relative flex-1">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-brand-muted">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <input type="text" id="ai-input" class="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-gray-100 focus:border-brand-primary focus:ring-0 text-lg font-ui outline-none transition-colors" placeholder="Ej: ¿Cómo educar a mis hijos?">
+                    </div>
+                    <button onclick="consultarIA()" id="ai-btn" class="bg-brand-secondary hover:bg-brand-primary text-white font-ui font-bold py-4 px-8 rounded-xl transition-colors duration-300 flex items-center justify-center gap-2 shadow-lg">
+                        <span>Consultar</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+
+                <!-- Contenedor de Respuesta -->
+                <div id="ai-response-container" class="hidden opacity-0 transition-opacity duration-500">
+                    <div id="ai-loading" class="flex flex-col items-center justify-center py-8 text-brand-primary hidden">
+                        <i class="fa-solid fa-circle-notch fa-spin text-4xl mb-4"></i>
+                        <p class="font-ui font-semibold animate-pulse mt-2">Analizando la Exhortación...</p>
+                    </div>
+
+                    <div id="ai-result" class="bg-brand-light/30 border-l-4 border-brand-primary p-6 md:p-8 rounded-2xl hidden">
+                        <h4 id="ai-res-title" class="font-heading text-2xl font-bold text-brand-secondary mb-4 border-b border-gray-200 pb-2">
+                            Título
+                        </h4>
+                        <div class="flex gap-4 mb-4">
+                            <i class="fa-solid fa-quote-left text-brand-accent text-2xl opacity-50 mt-1"></i>
+                            <p id="ai-res-quote" class="font-body text-lg text-brand-text italic leading-relaxed">
+                                Cita
+                            </p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-100 mt-4 shadow-sm">
+                            <h5 class="font-ui text-sm font-bold text-brand-primary uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-lightbulb mr-1"></i> Orientación Pastoral
+                            </h5>
+                            <p id="ai-res-advice" class="font-body text-brand-text">
+                                Consejo
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-secondary text-white py-12 border-t-4 border-brand-primary">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                    <i class="fa-solid fa-dove text-brand-light text-2xl"></i>
+                </div>
+                <div>
+                    <h2 class="font-heading text-2xl font-bold">Amoris Laetitia</h2>
+                    <p class="font-ui text-sm text-brand-light/70">Síntesis Corporativa y Pastoral</p>
+                </div>
+            </div>
+            
+            <div class="text-center md:text-right font-body italic text-brand-light/80 text-lg border-l-0 md:border-l border-white/20 pl-0 md:pl-8">
+                "El amor necesita tiempo disponible y gratuito,<br class="hidden md:block">
+                que coloque otras cosas en un segundo lugar."
+            </div>
+        </div>
+        
+        <div class="text-center mt-12 pt-8 border-t border-white/10 font-ui text-sm text-brand-light/60">
+            <p><i class="fa-solid fa-user-tie mr-2"></i> Diseño y Desarrollo: <strong class="text-white text-base">Jahter Mauricio Tapias Mazo</strong></p>
+            <p class="mt-2 text-white/90 font-medium">Seminario Diocesano Santo Tomás de Aquino</p>
+            <p class="mt-1 text-xs text-white/70">Diócesis de Santa Rosa de Osos</p>
+            <p class="mt-4"><span class="bg-brand-primary/30 px-4 py-1.5 rounded-full text-white border border-brand-primary/50 text-xs tracking-widest uppercase"><i class="fa-solid fa-graduation-cap mr-1"></i> Grado 3° de Configuradora</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Data updated with thematic colors and illustration concepts
+        const chaptersData = [
+            {
+                id: 1,
+                title: "A la luz de la Palabra",
+                icon: "fa-book-open",
+                themeColor: "amber",
+                bgClass: "bg-amber-100",
+                textClass: "text-amber-600",
+                summary: "La familia tiene su origen en Dios. El Papa utiliza referencias bíblicas para mostrar que las familias siempre han experimentado trabajo, dolor y alegría. Es la vida real donde el hogar se convierte en una iglesia doméstica.",
+                keyPoints: [
+                    "La familia refleja el amor de la Trinidad.",
+                    "El trabajo duro y las dificultades son parte de la historia bíblica.",
+                    "La ternura es el lenguaje de Dios en el hogar."
+                ]
+            },
+            {
+                id: 2,
+                title: "Realidad y desafíos",
+                icon: "fa-globe",
+                themeColor: "slate",
+                bgClass: "bg-slate-100",
+                textClass: "text-slate-600",
+                summary: "Un análisis del mundo actual. Se alerta sobre el individualismo, el ritmo de vida acelerado y las presiones socioeconómicas. La Iglesia debe presentar un ideal de matrimonio conectado con la realidad, no una utopía.",
+                keyPoints: [
+                    "Alerta sobre la cultura de lo provisorio y desechable.",
+                    "Llamado a una pastoral realista y comprensiva.",
+                    "Reconocimiento de retos: estrés, vivienda, migraciones."
+                ]
+            },
+            {
+                id: 3,
+                title: "La mirada en Jesús",
+                icon: "fa-cross",
+                themeColor: "yellow",
+                bgClass: "bg-yellow-100",
+                textClass: "text-yellow-600",
+                summary: "El matrimonio es un don de Dios. El amor conyugal es indisoluble y la familia es vital para transformar la sociedad. Es un sacramento que fortalece y da gracia a los cónyuges para su misión.",
+                keyPoints: [
+                    "El Sacramento santifica el amor cotidiano.",
+                    "Apertura constante al don de la vida.",
+                    "La familia es el motor principal de la Iglesia."
+                ]
+            },
+            {
+                id: 4,
+                title: "El amor en el matrimonio",
+                icon: "fa-heart",
+                themeColor: "rose",
+                bgClass: "bg-rose-100",
+                textClass: "text-rose-600",
+                summary: "El capítulo más extenso. Describe el amor como un trabajo artesanal que requiere paciencia y respeto. Defiende la pasión y la dimensión erótica como regalos divinos que unen profunda y hermosamente a la pareja.",
+                keyPoints: [
+                    "Construcción diaria mediante pequeños detalles.",
+                    "La intimidad es un regalo para fortalecer la unión.",
+                    "La importancia crucial del perdón mutuo."
+                ]
+            },
+            {
+                id: 5,
+                title: "Amor que se vuelve fecundo",
+                icon: "fa-seedling",
+                themeColor: "emerald",
+                bgClass: "bg-emerald-100",
+                textClass: "text-emerald-600",
+                summary: "La belleza de acoger la vida. Destaca el papel insustituible de la madre y el padre. Valora profundamente la adopción como un acto de amor sumo y subraya la importancia de la familia ampliada (abuelos, tíos).",
+                keyPoints: [
+                    "Cada hijo es amado por Dios desde su concepción.",
+                    "La complementariedad entre la madre y el padre.",
+                    "El valor incalculable de los abuelos."
+                ]
+            },
+            {
+                id: 6,
+                title: "Perspectivas pastorales",
+                icon: "fa-users",
+                themeColor: "indigo",
+                bgClass: "bg-indigo-100",
+                textClass: "text-indigo-600",
+                summary: "Directrices prácticas para la acción de la Iglesia. Se requiere una preparación moderna para los novios. La Iglesia debe actuar como un 'hospital de campaña' en tiempos de crisis familiares.",
+                keyPoints: [
+                    "Preparación al matrimonio más profunda.",
+                    "Las crisis son oportunidades de crecimiento.",
+                    "Acompañar integralmente sin emitir juicios severos."
+                ]
+            },
+            {
+                id: 7,
+                title: "Fortalecer la educación",
+                icon: "fa-chalkboard-user",
+                themeColor: "orange",
+                bgClass: "bg-orange-100",
+                textClass: "text-orange-600",
+                summary: "Orientaciones vitales para los padres. Advierte contra el afán de control absoluto. Lo esencial es formar en los hijos la libertad responsable. Defiende una educación sexual honesta y orientada al amor.",
+                keyPoints: [
+                    "Generar procesos de autonomía, no obsesión de control.",
+                    "Diálogo abierto y ético sobre la sexualidad.",
+                    "La familia como primera escuela de sociabilidad."
+                ]
+            },
+            {
+                id: 8,
+                title: "Acompañar y discernir",
+                icon: "fa-scale-balanced",
+                themeColor: "teal",
+                bgClass: "bg-teal-100",
+                textClass: "text-teal-600",
+                summary: "Aborda situaciones complejas. Invita a evitar normas rígidas universales, pidiendo analizar cada historia particular bajo la lógica de la misericordia, buscando integrar a todos en la comunidad cristiana.",
+                keyPoints: [
+                    "La misericordia es el centro del Evangelio.",
+                    "Importancia del discernimiento personal y pastoral.",
+                    "La Iglesia como espacio de acogida incondicional."
+                ]
+            },
+            {
+                id: 9,
+                title: "Espiritualidad familiar",
+                icon: "fa-hands-praying",
+                themeColor: "purple",
+                bgClass: "bg-purple-100",
+                textClass: "text-purple-600",
+                summary: "La espiritualidad vivida en lo cotidiano. Rezar juntos, cuidarse en la enfermedad y perdonarse son actos de profunda vida espiritual. El hogar normal es la principal escuela de santidad.",
+                keyPoints: [
+                    "La oración familiar fortalece el vínculo.",
+                    "El cuidado mutuo es servicio litúrgico diario.",
+                    "El amor cotidiano es el camino directo a la santidad."
+                ]
+            }
+        ];
+
+        const navContainer = document.getElementById('chapter-nav');
+        const contentContainer = document.getElementById('chapter-content');
+
+        function initChapters() {
+            if(!navContainer) return;
+            chaptersData.forEach((chapter, index) => {
+                const btn = document.createElement('div');
+                btn.className = `chapter-card p-4 rounded-2xl bg-white mb-1 flex items-center gap-4 group cursor-pointer border border-gray-100`;
+                btn.innerHTML = `
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors duration-300 bg-gray-50 text-gray-400 group-hover:${chapter.bgClass} group-hover:${chapter.textClass}" id="icon-bg-${chapter.id}">
+                        <i class="fa-solid ${chapter.icon} text-xl transition-colors" id="icon-${chapter.id}"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-ui text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-1">Capítulo ${chapter.id}</h4>
+                        <h3 class="font-heading font-bold text-brand-secondary text-sm md:text-base leading-tight group-hover:text-brand-primary transition-colors">${chapter.title}</h3>
+                    </div>
+                `;
+                btn.addEventListener('click', () => loadChapterContent(chapter, btn));
+                navContainer.appendChild(btn);
+
+                if (index === 0) {
+                    setTimeout(() => btn.click(), 100);
+                }
+            });
+        }
+
+        function loadChapterContent(chapter, activeBtn) {
+            // Reset all buttons
+            document.querySelectorAll('.chapter-card').forEach(el => {
+                el.classList.remove('active');
+                const iconBg = el.querySelector('div:first-child');
+                iconBg.className = `w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors duration-300 bg-gray-50 text-gray-400`;
+                // Re-apply hover classes that got overwritten
+                const chId = el.querySelector('h4').innerText.split(' ')[1];
+                const chData = chaptersData.find(c => c.id == chId);
+                iconBg.classList.add(`group-hover:${chData.bgClass}`);
+                iconBg.classList.add(`group-hover:${chData.textClass}`);
+            });
+            
+            // Set active button
+            activeBtn.classList.add('active');
+            const activeIconBg = activeBtn.querySelector('div:first-child');
+            activeIconBg.className = `w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors duration-300 ${chapter.bgClass} ${chapter.textClass} shadow-inner`;
+
+            let listItems = chapter.keyPoints.map(point => `
+                <li class="flex gap-4 mb-4 font-body text-brand-text text-lg bg-gray-50 p-4 rounded-xl items-start border-l-4 border-${chapter.themeColor}-400">
+                    <i class="fa-solid fa-check mt-1 ${chapter.textClass} flex-shrink-0"></i> 
+                    <span>${point}</span>
+                </li>`).join('');
+
+            const contentHTML = `
+                <div class="animate-[fadeIn_0.4s_ease-out] w-full">
+                    
+                    <!-- Contenedor Ilustrativo -->
+                    <div class="relative w-full h-32 md:h-40 rounded-2xl ${chapter.bgClass} mb-8 flex items-center justify-center overflow-hidden">
+                        <!-- Círculos decorativos abstractos de fondo -->
+                        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white opacity-20"></div>
+                        <div class="absolute -left-5 -bottom-5 w-24 h-24 rounded-full bg-white opacity-20"></div>
+                        
+                        <!-- Icono Principal Ilustrativo animado -->
+                        <i class="fa-solid ${chapter.icon} text-6xl md:text-7xl ${chapter.textClass} relative z-10 animate-bounce-slow drop-shadow-md"></i>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:items-end gap-4 mb-8 border-b border-gray-100 pb-6">
+                        <div class="flex-1">
+                            <h4 class="font-ui text-xs font-bold text-brand-muted uppercase tracking-widest mb-2 block">Capítulo ${chapter.id}</h4>
+                            <h2 class="font-heading text-3xl md:text-4xl font-bold text-brand-secondary">${chapter.title}</h2>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <p class="font-body text-brand-text text-xl leading-relaxed bg-brand-light/40 p-6 rounded-2xl">
+                            ${chapter.summary}
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-ui font-bold text-lg text-brand-secondary mb-4 uppercase tracking-wider text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-list-ul ${chapter.textClass}"></i> Ideas Fundamentales
+                        </h3>
+                        <ul class="list-none p-0 m-0">
+                            ${listItems}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            contentContainer.style.opacity = 0;
+            setTimeout(() => {
+                contentContainer.innerHTML = contentHTML;
+                contentContainer.style.opacity = 1;
+            }, 150);
+        }
+
+        let carouselIndices = { 'intro-track': 0 };
+
+        function moveCarousel(direction, trackId) {
+            const track = document.getElementById(trackId);
+            if(!track) return;
+            const slides = track.children;
+            const totalSlides = slides.length;
+            
+            carouselIndices[trackId] = (carouselIndices[trackId] + direction + totalSlides) % totalSlides;
+            
+            const offset = -carouselIndices[trackId] * 100;
+            track.style.transform = `translateX(${offset}%)`;
+        }
+
+        setInterval(() => {
+            if(document.getElementById('intro-track')) {
+                moveCarousel(1, 'intro-track');
+            }
+        }, 5000);
+
+        const infoData = {
+            1: {
+                icon: "fa-eye", colorText: "text-brand-secondary", colorBorder: "border-brand-secondary",
+                title: "Ver la Realidad",
+                text: "El Papa Francisco nos invita a mirar a las familias de hoy con los pies en la tierra. Antes de hablar de ideales, la Iglesia debe comprender los desafíos reales: el tiempo, la economía y el ritmo de vida.",
+                quote: "«Aterrizar en la realidad es el primer paso para acompañar a las familias.»"
+            },
+            2: {
+                icon: "fa-sun", colorText: "text-brand-yellow", colorBorder: "border-brand-yellow",
+                title: "Iluminar con la Vocación",
+                text: "El matrimonio es un sacramento hermoso, un don que fortalece a la pareja con la gracia divina. No es una carga inalcanzable, sino un proyecto de vida para ser reflejo del amor de Dios en el mundo.",
+                quote: "«La familia es el reflejo del amor infinito e incondicional de Dios.»"
+            },
+            3: {
+                icon: "fa-route", colorText: "text-brand-primary", colorBorder: "border-brand-primary",
+                title: "El Amor Cotidiano",
+                text: "El amor es un trabajo artesanal. Se construye día a día con paciencia, perdón y pequeños detalles. Es un recorrido que abraza la belleza de educar a los hijos y crecer juntos en libertad.",
+                quote: "«El amor necesita tiempo disponible y gratuito, que coloque otras cosas en segundo lugar.»"
+            },
+            4: {
+                icon: "fa-hands-holding-child", colorText: "text-brand-secondary", colorBorder: "border-brand-secondary",
+                title: "Acompañar e Integrar",
+                text: "La Iglesia actúa como un 'hospital de campaña'. En lugar de juzgar severamente, se nos pide acompañar, discernir e integrar a todas las familias, sanando heridas con la compasión pastoral.",
+                quote: "«La lógica de la misericordia es el centro absoluto del Evangelio.»"
+            }
+        };
+
+        function updateInfographic(step, btnElement) {
+            // Reset all buttons
+            document.querySelectorAll('.info-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-white', 'shadow-md');
+                btn.classList.add('bg-gray-50', 'opacity-70', 'border-transparent');
+                btn.classList.remove('border-brand-secondary', 'border-brand-primary', 'border-brand-yellow');
+                btn.querySelector('h3').classList.replace('text-brand-secondary', 'text-brand-text');
+                btn.querySelector('h3').classList.replace('text-brand-primary', 'text-brand-text');
+                btn.querySelector('h3').classList.replace('text-brand-yellow', 'text-brand-text');
+            });
+            
+            // Activate clicked button
+            btnElement.classList.add('active', 'bg-white', 'shadow-md');
+            btnElement.classList.remove('bg-gray-50', 'opacity-70', 'border-transparent');
+            
+            const data = infoData[step];
+            btnElement.classList.add(data.colorBorder);
+            btnElement.querySelector('h3').classList.remove('text-brand-text');
+            btnElement.querySelector('h3').classList.add(data.colorText);
+
+            // Update panel content with animation
+            const panel = document.getElementById('info-display');
+            panel.style.opacity = '0';
+            panel.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                document.getElementById('info-icon').className = `fa-solid ${data.icon} animate-bounce-slow`;
+                document.getElementById('info-icon').parentElement.className = `${data.colorText} text-5xl mb-6`;
+                
+                document.getElementById('info-title').innerText = data.title;
+                document.getElementById('info-title').className = `font-heading text-3xl font-bold ${data.colorText} mb-4`;
+                
+                document.getElementById('info-text').innerText = data.text;
+                document.getElementById('info-quote').innerText = data.quote;
+                
+                panel.className = `bg-white p-8 md:p-12 rounded-3xl shadow-xl border-t-8 ${data.colorBorder} transition-all duration-500 transform`;
+                panel.style.opacity = '1';
+                panel.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        const pastoralDB = [
+            {
+                keys: ['perdon', 'perdonar', 'ofensa', 'rencor', 'pelea', 'discusión', 'discusion', 'pelear', 'enojo', 'rabia'],
+                title: 'Sobre el Perdón y la Reconciliación',
+                quote: '«El perdón fundamentado en el amor es posible y deseable. Exige una actitud de comprensión y una memoria curada.» (Amoris Laetitia, 106)',
+                advice: 'El Papa nos recuerda que nadie es perfecto. Antes de juzgar a tu pareja o familiar, recuerda tus propias fragilidades. El perdón no es borrar mágicamente el pasado, sino decidir no usar la ofensa para destruir al otro, construyendo puentes de diálogo.'
+            },
+            {
+                keys: ['hijo', 'hijos', 'crianza', 'educar', 'adolescente', 'niño', 'joven', 'educacion'],
+                title: 'La Educación en Libertad',
+                quote: '«La obsesión no es educativa, y no se puede tener un control de todas las situaciones por las que podría llegar a pasar un hijo.» (Amoris Laetitia, 261)',
+                advice: 'No busques vigilar o controlar cada paso de tus hijos. El verdadero objetivo es formar su libertad y sus valores para que, cuando tú no estés, sepan tomar decisiones éticas. Dedica tiempo a escucharlos con empatía, sin juzgarlos de inmediato.'
+            },
+            {
+                keys: ['dinero', 'economia', 'pobreza', 'trabajo', 'deuda', 'sueldo', 'finanzas'],
+                title: 'Desafíos Económicos en el Hogar',
+                quote: '«Las angustias económicas en el hogar, la falta de un trabajo digno, son una cruz que pone a prueba la paz de las familias.» (Amoris Laetitia, 44)',
+                advice: 'Las presiones materiales son reales y la Iglesia lo comprende profundamente. En tiempos de crisis económica, la unión de la pareja y la solidaridad deben ser su mayor refugio. No permitan que las deudas o la falta de dinero destruyan el amor y el respeto mutuo.'
+            },
+            {
+                keys: ['paciencia', 'esperar', 'tolerancia', 'ansiedad', 'desespero', 'estres', 'cansancio'],
+                title: 'La Virtud de la Paciencia Conyugal',
+                quote: '«La paciencia no es dejar que nos maltraten continuamente, sino comprender que el otro también tiene derecho a vivir en esta tierra junto a mí, así como es.» (Amoris Laetitia, 92)',
+                advice: 'Tener paciencia es un acto de amor inmensamente maduro. Significa aceptar que los ritmos, defectos y procesos de los demás no siempre coincidirán con los tuyos. Respira hondo, dale tiempo al otro y evita las respuestas impulsivas que lastiman.'
+            },
+            {
+                keys: ['crisis', 'divorcio', 'separacion', 'ruptura', 'problema', 'tristeza', 'dolor'],
+                title: 'Acompañar en Medio de la Crisis',
+                quote: '«Las crisis esconden una buena noticia que hay que saber escuchar afinando el oído del corazón.» (Amoris Laetitia, 232)',
+                advice: 'Toda familia y matrimonio atraviesa crisis; no son necesariamente el final, sino una gran oportunidad para que el amor madure y se transforme. La Iglesia invita a buscar ayuda, dialogar desde la vulnerabilidad y no tomar decisiones definitivas en medio del enojo.'
+            },
+            {
+                keys: ['novios', 'noviazgo', 'casarse', 'matrimonio', 'boda', 'prometidos'],
+                title: 'El Noviazgo y la Promesa',
+                quote: '«El amor de los novios, que se prepara para el matrimonio, es un tiempo de descubrimiento, de crecimiento y de proyectar un futuro juntos con la gracia de Dios.» (Síntesis AL)',
+                advice: 'Aprovechen esta etapa para conocerse profundamente, sin idealizaciones. Hablen de sus expectativas, miedos y proyectos. El matrimonio no es el fin del romance, sino el inicio de una construcción artesanal de la vida juntos.'
+            }
+        ];
+
+        const defaultResponse = {
+            title: 'El Amor Cotidiano y Permanente',
+            quote: '«El amor que se vive en las familias es una fuerza constante para la vida de la Iglesia y de la sociedad.» (Amoris Laetitia, 88)',
+            advice: 'Sea cual sea la situación específica que atraviesas hoy, recuerda que el amor verdadero es un trabajo artesanal. Requiere dedicación diaria, pequeños gestos de bondad, pedir perdón y tener la plena confianza de que Dios acompaña a tu familia en cada paso del camino.'
+        };
+
+        function consultarIA() {
+            const inputEl = document.getElementById('ai-input');
+            const inputStr = inputEl.value.toLowerCase().trim();
+            const container = document.getElementById('ai-response-container');
+            const loading = document.getElementById('ai-loading');
+            const result = document.getElementById('ai-result');
+            const btn = document.getElementById('ai-btn');
+
+            if (!inputStr) {
+                inputEl.focus();
+                return;
+            }
+
+            // Mostrar estado de carga
+            container.classList.remove('hidden');
+            container.style.opacity = '1';
+            result.classList.add('hidden');
+            loading.classList.remove('hidden');
+            
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+
+            setTimeout(() => {
+                let foundData = null;
+                
+                // Buscar coincidencia en la base de datos
+                for(const item of pastoralDB) {
+                    if(item.keys.some(key => inputStr.includes(key))) {
+                        foundData = item;
+                        break;
+                    }
+                }
+
+                // Respuesta por defecto si no hay coincidencia
+                if(!foundData) foundData = defaultResponse;
+
+                // Llenar datos
+                document.getElementById('ai-res-title').innerText = foundData.title;
+                document.getElementById('ai-res-quote').innerText = foundData.quote;
+                document.getElementById('ai-res-advice').innerText = foundData.advice;
+
+                // Transición UI
+                loading.classList.add('hidden');
+                result.classList.remove('hidden');
+                
+                // Reiniciar animación
+                result.classList.remove('pop-animation');
+                void result.offsetWidth; // Forzar redibujado
+                result.classList.add('pop-animation');
+                
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                
+            }, 1800); // Retraso para dar sensación de procesamiento IA
+        }
+
+        // Init
+        window.onload = () => {
+            initChapters();
+            
+            const aiInput = document.getElementById('ai-input');
+            if (aiInput) {
+                aiInput.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        consultarIA();
+                    }
+                });
+            }
+            
+            // Scroll animations observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+            
+            // Inject keyframes
+            const styleFix = document.createElement('style');
+            styleFix.innerHTML = `@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }`;
+            document.head.appendChild(styleFix);
+        };
+    </script>
+</body>
+</html>
